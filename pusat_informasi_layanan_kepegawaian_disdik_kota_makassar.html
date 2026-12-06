@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pusat Informasi Layanan Kepegawaian | Dinas Pendidikan Kota Makassar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            disdik: {
+              navy: '#0A2463',
+              royal: '#1E40AF',
+              blue: '#0047AB',
+              light: '#EFF6FF',
+              gold: '#D97706',
+              amber: '#F59E0B',
+              goldlight: '#FEF3C7',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Kustomisasi scrollbar halus & transisi tab */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .tab-panel {
+      animation: fadeIn 0.28s ease-out;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-800 selection:text-white flex flex-col min-h-screen">
+
+  <!-- TOP INFO BAR -->
+  <div class="bg-disdik-navy text-white text-xs py-2 px-4 border-b border-blue-900 no-print">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-1">
+        <span class="inline-flex items-center gap-1.5 text-blue-100">
+          <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Jam Pelayanan: <strong class="text-white font-semibold">Senin – Jumat, 07.30 – 16.00 WITA</strong>
+        </span>
+        <span class="hidden md:inline text-blue-700">|</span>
+        <a href="mailto:disdikkotamks@gmail.com" class="inline-flex items-center gap-1.5 text-blue-100 hover:text-amber-300 transition">
+          <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          disdikkotamks@gmail.com
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="service-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-blue-900/80 border border-blue-700 text-amber-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Layanan Kepegawaian Terpadu
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER & MAIN NAVIGATION -->
+  <header class="bg-white shadow-sm border-b border-slate-200 sticky top-0 z-40 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-3.5 gap-4">
+        <!-- Brand & Custom SVG Logo Buku Terbuka Biru-Emas -->
+        <button type="button" onclick="switchTab('beranda')" class="flex items-center gap-3.5 text-left group focus:outline-none">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-blue-50 to-amber-50 border border-blue-100 shadow-sm flex items-center justify-center p-1.5 shrink-0 group-hover:scale-105 transition-transform">
+            <!-- Ilustrasi SVG Buku Terbuka Biru & Aksen Layar/Puncak Emas khas Disdik Kota Makassar -->
+            <svg viewBox="0 0 120 100" class="w-full h-full drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Dinas Pendidikan Kota Makassar">
+              <defs>
+                <linearGradient id="bluePageLeft" x1="10" y1="45" x2="60" y2="85" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1D4ED8" />
+                  <stop offset="100%" stop-color="#0A2463" />
+                </linearGradient>
+                <linearGradient id="bluePageRight" x1="60" y1="45" x2="112" y2="85" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0047AB" />
+                  <stop offset="100%" stop-color="#1E3A8A" />
+                </linearGradient>
+                <linearGradient id="goldPeak" x1="78" y1="10" x2="108" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FDE047" />
+                  <stop offset="50%" stop-color="#F59E0B" />
+                  <stop offset="100%" stop-color="#B45309" />
+                </linearGradient>
+              </defs>
+              <!-- Halaman Kiri Biru -->
+              <path d="M60 76C45 64 25 62 10 68L16 40C31 35 47 38 60 50V76Z" fill="url(#bluePageLeft)" />
+              <path d="M60 76C45 64 25 62 10 68L13 73C27 67 45 69 60 81V76Z" fill="#93C5FD" opacity="0.7" />
+              <!-- Halaman Kanan Biru -->
+              <path d="M60 76C75 64 95 62 110 68L104 38C89 35 73 39 60 50V76Z" fill="url(#bluePageRight)" />
+              <path d="M60 76C75 64 95 62 110 68L107 73C93 67 75 69 60 81V76Z" fill="#93C5FD" opacity="0.7" />
+              <!-- Puncak Layar Emas -->
+              <path d="M77 41C87 31 95 20 101 10L104 38C95 37 85 38 77 41Z" fill="url(#goldPeak)" />
+              <!-- Garis Aksentuasi -->
+              <path d="M60 50V81" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-disdik-gold bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">
+                Sub Bagian Umum & Kepegawaian
+              </span>
+            </div>
+            <h1 class="text-base sm:text-lg lg:text-xl font-extrabold text-disdik-navy tracking-tight leading-tight mt-0.5">
+              DINAS PENDIDIKAN KOTA MAKASSAR
+            </h1>
+            <p class="text-xs text-slate-500 hidden sm:block">
+              Pusat Informasi Layanan Administrasi Kepegawaian &amp; Satuan Pendidikan
+            </p>
+          </div>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl text-slate-600 hover:text-disdik-navy hover:bg-slate-100 border border-slate-200 focus:outline-none" aria-label="Buka Menu Navigasi">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <!-- Desktop Navigation Tabs -->
+        <nav class="hidden lg:flex items-center gap-1.5 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/80" aria-label="Navigasi Utama">
+          <button type="button" data-tab="beranda" onclick="switchTab('beranda')" class="nav-btn active-nav px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            Beranda &amp; Statistik
+          </button>
+          <button type="button" data-tab="layanan" onclick="switchTab('layanan')" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+            Panduan &amp; Ceklis Berkas
+          </button>
+          <button type="button" data-tab="petugas" onclick="switchTab('petugas')" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Cari Petugas (PIC)
+          </button>
+          <button type="button" data-tab="format" onclick="switchTab('format')" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Format Surat
+          </button>
+          <button type="button" data-tab="kontak" onclick="switchTab('kontak')" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Kontak &amp; Lokasi
+          </button>
+        </nav>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav" class="hidden lg:hidden pb-4 pt-1 border-t border-slate-100 space-y-1.5">
+        <button type="button" data-tab="beranda" onclick="switchTab('beranda'); toggleMobileMenu();" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2.5">
+          <span>🏠</span> Beranda &amp; Statistik Satuan Pendidikan
+        </button>
+        <button type="button" data-tab="layanan" onclick="switchTab('layanan'); toggleMobileMenu();" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2.5">
+          <span>✅</span> Panduan Layanan &amp; Ceklis Berkas
+        </button>
+        <button type="button" data-tab="petugas" onclick="switchTab('petugas'); toggleMobileMenu();" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2.5">
+          <span>👤</span> Cari Petugas Pengelola (PIC Sekolah/Kecamatan)
+        </button>
+        <button type="button" data-tab="format" onclick="switchTab('format'); toggleMobileMenu();" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2.5">
+          <span>📄</span> Format Surat &amp; Panduan Pengajuan
+        </button>
+        <button type="button" data-tab="kontak" onclick="switchTab('kontak'); toggleMobileMenu();" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2.5">
+          <span>📍</span> Kontak &amp; Lokasi Kantor
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: BERANDA & DATA SATUAN PENDIDIKAN KOTA MAKASSAR     -->
+    <!-- ========================================================= -->
+    <section id="tab-beranda" class="tab-panel space-y-8">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-disdik-navy via-disdik-blue to-blue-900 text-white shadow-xl border border-blue-800">
+        <!-- Dekorasi Latar -->
+        <div class="absolute -right-16 -top-16 w-72 h-72 rounded-full bg-amber-400/15 blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-16 -bottom-20 w-80 h-80 rounded-full bg-blue-400/15 blur-2xl pointer-events-none"></div>
+
+        <div class="relative p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-amber-300 text-xs font-semibold backdrop-blur-sm">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              Inovasi Digitalisasi Layanan Kepegawaian • Kota Makassar
+            </div>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight tracking-tight">
+              Pusat Informasi Layanan Administrasi <span class="text-amber-400">Kepegawaian Terpadu</span>
+            </h2>
+            <p class="text-blue-100 text-sm sm:text-base leading-relaxed max-w-2xl">
+              Portal resmi panduan persyaratan administrasi kepegawaian, simulasi kelengkapan berkas mandiri (<em>self-check</em>), pemetaan petugas pengelola (PIC) per sekolah/kecamatan, serta referensi satuan pendidikan di lingkungan Dinas Pendidikan Kota Makassar.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="button" onclick="switchTab('layanan')" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-disdik-navy font-bold text-sm shadow-lg shadow-amber-500/25 transition flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Cek Syarat &amp; Kelengkapan Berkas
+              </button>
+              <button type="button" onclick="switchTab('petugas')" class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-semibold text-sm backdrop-blur-sm transition flex items-center gap-2">
+                <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                Cari Petugas Pengelola Sekolah
+              </button>
+            </div>
+          </div>
+
+          <!-- Ringkasan Cepat di Sisi Kanan Hero -->
+          <div class="lg:col-span-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/15 pb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Ringkasan Unit Kerja</span>
+              <span class="text-xs bg-blue-950/70 px-2.5 py-1 rounded-lg text-blue-200">Kota Makassar</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-blue-950/50 rounded-xl p-3.5 border border-white/10">
+                <div class="text-2xl font-extrabold text-amber-400">7</div>
+                <div class="text-xs text-blue-100 mt-0.5">Jenis Layanan Utama Kepegawaian</div>
+              </div>
+              <div class="bg-blue-950/50 rounded-xl p-3.5 border border-white/10">
+                <div class="text-2xl font-extrabold text-amber-400">20</div>
+                <div class="text-xs text-blue-100 mt-0.5">Staf Pengelola (PIC Sekolah)</div>
+              </div>
+              <div class="bg-blue-950/50 rounded-xl p-3.5 border border-white/10">
+                <div class="text-2xl font-extrabold text-white">15</div>
+                <div class="text-xs text-blue-100 mt-0.5">Wilayah Kecamatan Terlayani</div>
+              </div>
+              <div class="bg-blue-950/50 rounded-xl p-3.5 border border-white/10">
+                <div class="text-2xl font-extrabold text-white">5</div>
+                <div class="text-xs text-blue-100 mt-0.5">Jenjang Referensi Satpen</div>
+              </div>
+            </div>
+            <div class="text-xs text-blue-100 bg-blue-950/60 p-3 rounded-xl border border-blue-700/50 leading-relaxed">
+              <strong class="text-amber-300">Tips Pengajuan:</strong> Pastikan seluruh berkas telah dicentang pada fitur <em>Self-Check</em> dan ketahui nama petugas pengelola sekolah Anda sebelum datang ke loket.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Satuan Pendidikan Kota Makassar (Referensi Kemendikdasmen) -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-disdik-blue bg-blue-50 px-3 py-1 rounded-full border border-blue-100">
+              Referensi Data Pendidikan • Kode Wilayah 196000
+            </span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-disdik-navy mt-2">
+              Data Satuan Pendidikan Kota Makassar
+            </h3>
+            <p class="text-sm text-slate-600 mt-1">
+              Akses langsung portal referensi data satuan pendidikan resmi Kementerian Pendidikan Dasar dan Menengah (Kemendikdasmen) untuk wilayah Kota Makassar berdasarkan jenjang.
+            </p>
+          </div>
+          <div class="text-xs text-slate-500 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200 shrink-0">
+            Sumber: <span class="font-semibold text-slate-700">referensi.data.kemendikdasmen.go.id</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4" id="satpen-cards-container">
+          <!-- Diisi via JS agar rapi & mudah dikelola -->
+        </div>
+      </div>
+
+      <!-- Sorotan 7 Layanan Utama Kepegawaian -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-xl font-extrabold text-disdik-navy">7 Layanan Utama Sub Bagian Umum &amp; Kepegawaian</h3>
+            <p class="text-sm text-slate-600">Pilih salah satu layanan di bawah ini untuk melihat rincian persyaratan dan melakukan ceklis kelengkapan berkas.</p>
+          </div>
+          <button type="button" onclick="switchTab('layanan')" class="text-sm font-semibold text-disdik-blue hover:text-disdik-navy inline-flex items-center gap-1">
+            Buka Semua Ceklis Berkas
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="home-services-grid">
+          <!-- Diisi via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: PANDUAN PERSYARATAN & CEKLIS BERKAS INTERAKTIF      -->
+    <!-- ========================================================= -->
+    <section id="tab-layanan" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-disdik-gold bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
+              Simulasi Kelengkapan Mandiri (Self-Check)
+            </span>
+            <h2 class="text-2xl font-extrabold text-disdik-navy mt-2">
+              Panduan Persyaratan Layanan &amp; Ceklis Berkas
+            </h2>
+            <p class="text-sm text-slate-600 mt-1 max-w-3xl">
+              Pilih jenis layanan kepegawaian yang akan diajukan, lalu centang setiap dokumen yang sudah Anda siapkan untuk melihat persentase kesiapan berkas sebelum diserahkan ke Dinas Pendidikan Kota Makassar.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="resetCurrentChecklist()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
+              Reset Centang
+            </button>
+            <button type="button" onclick="copyChecklistSummary()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-disdik-navy hover:bg-disdik-blue text-white shadow-sm transition flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+              Salin Ringkasan Ceklis
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Pills 7 Layanan -->
+        <div class="pt-5">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Pilih Jenis Layanan Kepegawaian:</label>
+          <div class="flex flex-wrap gap-2" id="service-selector-pills">
+            <!-- Diisi via JS -->
+          </div>
+        </div>
+
+        <!-- Area Detail Layanan Terpilih -->
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Kolom Kiri: Daftar Ceklis -->
+          <div class="lg:col-span-8 space-y-5" id="service-detail-content">
+            <!-- Diisi via JS -->
+          </div>
+
+          <!-- Kolom Kanan: Kartu Progres Kesiapan Berkas -->
+          <div class="lg:col-span-4 bg-gradient-to-b from-slate-50 to-blue-50/50 rounded-2xl border border-slate-200 p-5 sm:p-6 sticky top-24 space-y-5">
+            <div class="flex items-center justify-between">
+              <h4 class="font-extrabold text-disdik-navy text-base">Status Kesiapan Berkas</h4>
+              <span id="checklist-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                Belum Lengkap
+              </span>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="space-y-2">
+              <div class="flex items-end justify-between">
+                <span class="text-xs text-slate-500 font-medium">Kelengkapan Dokumen</span>
+                <span id="checklist-percentage" class="text-2xl font-extrabold text-disdik-blue">0%</span>
+              </div>
+              <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                <div id="checklist-progress-bar" class="h-full bg-gradient-to-r from-disdik-blue to-amber-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <p id="checklist-counter-text" class="text-xs text-slate-600">
+                0 dari 0 dokumen persyaratan telah dicentang.
+              </p>
+            </div>
+
+            <div id="checklist-advice-box" class="p-3.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 leading-relaxed">
+              Silakan centang dokumen yang telah Anda siapkan pada daftar di samping.
+            </div>
+
+            <div class="pt-2 border-t border-slate-200/80 space-y-2.5">
+              <button type="button" onclick="checkAllCurrentChecklist()" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-blue-50 text-disdik-blue font-semibold text-xs border border-blue-200 transition">
+                Tandai Semua Lengkap
+              </button>
+              <button type="button" onclick="switchTab('petugas')" class="w-full py-2.5 px-4 rounded-xl bg-disdik-navy hover:bg-disdik-blue text-white font-semibold text-xs shadow-sm transition">
+                Cek Petugas Pengelola Sekolah Saya →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: CARI PETUGAS PENGELOLA (PIC SEKOLAH & KECAMATAN)   -->
+    <!-- ========================================================= -->
+    <section id="tab-petugas" class="tab-panel hidden space-y-6">
+      <!-- Kartu Kepala Sub Bagian -->
+      <div class="bg-gradient-to-r from-disdik-navy to-disdik-blue rounded-3xl p-6 sm:p-8 text-white shadow-md border border-blue-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-amber-400/20 border-2 border-amber-400 flex items-center justify-center shrink-0 text-amber-300 font-extrabold text-xl">
+            MS
+          </div>
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-amber-500 text-disdik-navy mb-1">
+              Kepala Sub Bagian Umum dan Kepegawaian
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Muhammad Suntur, S.Pd, M.Pd</h2>
+            <p class="text-xs sm:text-sm text-blue-100 mt-0.5">
+              Pangkat: <strong class="text-white">Pembina Tk. I</strong> &nbsp;•&nbsp; NIP. <strong class="text-amber-300 font-mono">197007211998021002</strong>
+            </p>
+          </div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl px-4 py-3 text-xs text-blue-100 max-w-sm">
+          Penanggung jawab koordinasi administrasi kepegawaian (KGB, Pensiun, Kenaikan Pangkat, Cuti, Izin Belajar, Mutasi, E-Kinerja &amp; SIMPEG) Dinas Pendidikan Kota Makassar.
+        </div>
+      </div>
+
+      <!-- Panel Pencarian & Filter Petugas -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-xl font-extrabold text-disdik-navy">Cari Petugas Pengelola (PIC Sekolah &amp; Kecamatan)</h3>
+            <p class="text-sm text-slate-600 mt-0.5">
+              Ketik nama sekolah (contoh: <span class="font-semibold text-slate-800">SMP Negeri 10</span>, <span class="font-semibold text-slate-800">TK</span>, <span class="font-semibold text-slate-800">SKB</span>), nama kecamatan (contoh: <span class="font-semibold text-slate-800">Tamalanrea</span>, <span class="font-semibold text-slate-800">Rappocini</span>), atau nama staf pengelola.
+            </p>
+          </div>
+          <div class="text-xs font-semibold text-disdik-blue bg-blue-50 px-3.5 py-2 rounded-xl border border-blue-100 shrink-0">
+            Menampilkan <span id="staff-count" class="font-extrabold">20</span> dari 20 Petugas ASN
+          </div>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-7 relative">
+            <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input
+              type="text"
+              id="staff-search-input"
+              oninput="filterStaff()"
+              placeholder="Cari nama sekolah, nomor SMPN, kecamatan, tugas (SIMPEG/Humas/Pengawas), atau nama petugas..."
+              class="w-full pl-11 pr-10 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-disdik-blue focus:border-disdik-blue transition"
+            />
+            <button type="button" id="clear-search-btn" onclick="clearStaffSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1" title="Hapus pencarian">
+              ✕
+            </button>
+          </div>
+          <div class="md:col-span-5">
+            <select id="kecamatan-filter" onchange="filterStaff()" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-disdik-blue focus:border-disdik-blue transition">
+              <option value="">Semua Wilayah Kecamatan &amp; Unit Khusus</option>
+              <option value="Tamalanrea">Kecamatan Tamalanrea</option>
+              <option value="Rappocini">Kecamatan Rappocini</option>
+              <option value="Bontoala">Kecamatan Bontoala</option>
+              <option value="Mariso">Kecamatan Mariso</option>
+              <option value="Tallo">Kecamatan Tallo</option>
+              <option value="Wajo">Kecamatan Wajo</option>
+              <option value="Manggala">Kecamatan Manggala</option>
+              <option value="Ujung Pandang">Kecamatan Ujung Pandang</option>
+              <option value="Makassar">Kecamatan Makassar &amp; TK</option>
+              <option value="Biringkanaya">Kecamatan Biringkanaya</option>
+              <option value="Panakkukang">Kecamatan Panakkukang</option>
+              <option value="Tamalate">Kecamatan Tamalate</option>
+              <option value="Mamajang">Kecamatan Mamajang</option>
+              <option value="Ujung Tanah">Kecamatan Ujung Tanah</option>
+              <option value="SMP">Khusus Pengelola SMP Negeri / Swasta</option>
+              <option value="SIMPEG">Pengelola E-Kinerja &amp; SIMPEG</option>
+              <option value="Penilik">Pengelola Penilik &amp; Pengawas</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Quick Filter Chips -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-slate-500 font-medium">Pencarian Cepat:</span>
+          <button type="button" onclick="quickSearchStaff('SMP Negeri 10')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-100 hover:text-disdik-blue text-slate-700 font-medium transition">SMP Negeri 10</button>
+          <button type="button" onclick="quickSearchStaff('Tamalanrea')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-100 hover:text-disdik-blue text-slate-700 font-medium transition">SD Tamalanrea</button>
+          <button type="button" onclick="quickSearchStaff('Rappocini')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-100 hover:text-disdik-blue text-slate-700 font-medium transition">SD Rappocini</button>
+          <button type="button" onclick="quickSearchStaff('Panakkukang')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-100 hover:text-disdik-blue text-slate-700 font-medium transition">Panakkukang</button>
+          <button type="button" onclick="quickSearchStaff('SIMPEG')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-100 hover:text-disdik-blue text-slate-700 font-medium transition">E-Kinerja &amp; SIMPEG</button>
+          <button type="button" onclick="quickSearchStaff('Penilik')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-100 hover:text-disdik-blue text-slate-700 font-medium transition">Penilik &amp; Pengawas</button>
+        </div>
+
+        <!-- Grid Daftar 20 Staf ASN -->
+        <div id="staff-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Diisi via JS -->
+        </div>
+
+        <!-- Empty State jika tidak ditemukan -->
+        <div id="staff-empty-state" class="hidden text-center py-12 px-4 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+          <p class="text-base font-bold text-slate-700">Petugas pengelola tidak ditemukan</p>
+          <p class="text-sm text-slate-500 mt-1">Coba gunakan kata kunci lain seperti nama kecamatan (misal: "Bontoala") atau nomor sekolah (misal: "SMP Negeri 10").</p>
+          <button type="button" onclick="clearStaffSearch()" class="mt-4 px-4 py-2 rounded-xl bg-disdik-blue text-white text-xs font-semibold">
+            Tampilkan Semua 20 Petugas
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: PRATINJAU FORMAT DOKUMEN & PANDUAN PENGAJUAN       -->
+    <!-- ========================================================= -->
+    <section id="tab-format" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-disdik-blue bg-blue-50 px-3 py-1 rounded-full border border-blue-100">
+              Standar Tata Naskah Kepegawaian
+            </span>
+            <h2 class="text-2xl font-extrabold text-disdik-navy mt-2">
+              Pratinjau Format Dokumen &amp; Panduan Pengajuan
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Contoh struktur dokumen resmi yang digunakan pada Sub Bagian Umum dan Kepegawaian Dinas Pendidikan Kota Makassar.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="copyCurrentTemplate()" class="px-4 py-2.5 rounded-xl bg-disdik-navy hover:bg-disdik-blue text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+              Salin Draf Teks Format
+            </button>
+            <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-semibold transition flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+              Cetak Panduan
+            </button>
+          </div>
+        </div>
+
+        <!-- Template Selector Tabs -->
+        <div class="flex flex-wrap gap-2" id="template-selector-buttons">
+          <!-- Diisi via JS -->
+        </div>
+
+        <!-- Document Preview Frame -->
+        <div id="template-preview-box" class="bg-slate-100/80 p-4 sm:p-8 rounded-2xl border border-slate-200">
+          <!-- Diisi via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: KONTAK & LOKASI INSTANSI                           -->
+    <!-- ========================================================= -->
+    <section id="tab-kontak" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Info Kontak Resmi -->
+        <div class="lg:col-span-5 bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-disdik-gold bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
+              Informasi Kantor &amp; Loket Layanan
+            </span>
+            <h2 class="text-2xl font-extrabold text-disdik-navy mt-2">
+              Dinas Pendidikan Kota Makassar
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Sub Bagian Umum dan Kepegawaian melayani administrasi kepegawaian pendidik, tenaga kependidikan, serta pegawai lingkup Dinas Pendidikan Kota Makassar.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <div class="w-10 h-10 rounded-xl bg-blue-100 text-disdik-blue flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Alamat Resmi Kantor</h4>
+                <p class="text-sm font-semibold text-slate-800 mt-0.5">
+                  Jl. A.P. Pettarani No. 62, Kel. Tamamaung, Kec. Panakkukang, Kota Makassar 90231, Sulawesi Selatan
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-disdik-gold flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Jam Operasional Pelayanan</h4>
+                <p class="text-sm font-semibold text-slate-800 mt-0.5">Senin – Jumat: 07.30 – 16.00 WITA</p>
+                <p class="text-xs text-slate-500 mt-0.5">Sabtu, Minggu &amp; Hari Libur Nasional: Tutup</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <div class="w-10 h-10 rounded-xl bg-blue-100 text-disdik-blue flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Email Resmi Instansi</h4>
+                <a href="mailto:disdikkotamks@gmail.com" class="text-sm font-semibold text-disdik-blue hover:underline mt-0.5 inline-block">
+                  disdikkotamks@gmail.com
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button type="button" onclick="copyOfficeAddress()" class="px-4 py-2.5 rounded-xl bg-disdik-navy hover:bg-disdik-blue text-white text-xs font-semibold transition">
+              Salin Alamat Kantor
+            </button>
+            <a href="https://maps.google.com/?q=Dinas+Pendidikan+Kota+Makassar+Jl.+A.P.+Pettarani+No.+62" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-disdik-navy text-xs font-bold transition">
+              Buka di Google Maps ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Peta & Alur Pelayanan Singkat -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+              <h3 class="font-extrabold text-disdik-navy text-base">Peta Lokasi Kantor Dinas Pendidikan Kota Makassar</h3>
+              <span class="text-xs text-slate-500">Kec. Panakkukang, Makassar</span>
+            </div>
+            <div class="w-full h-72 sm:h-80 bg-slate-100">
+              <iframe
+                title="Peta Lokasi Dinas Pendidikan Kota Makassar"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=119.4315%2C-5.1585%2C119.4465%2C-5.1465&amp;layer=mapnik&amp;marker=-5.1525%2C119.4390"
+                class="w-full h-full border-0"
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+
+          <!-- Alur Pelayanan Loket -->
+          <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 space-y-4">
+            <h3 class="font-extrabold text-disdik-navy text-base">Alur Standar Pengajuan Berkas ke Sub Bagian Umum &amp; Kepegawaian</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+              <div class="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-100">
+                <div class="w-6 h-6 rounded-full bg-disdik-navy text-white font-bold flex items-center justify-center mb-2">1</div>
+                <div class="font-bold text-disdik-navy">Cek Syarat Mandiri</div>
+                <p class="text-slate-600 mt-1">Gunakan menu <em>Panduan &amp; Ceklis Berkas</em> hingga kesiapan mencapai 100%.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-100">
+                <div class="w-6 h-6 rounded-full bg-disdik-navy text-white font-bold flex items-center justify-center mb-2">2</div>
+                <div class="font-bold text-disdik-navy">Pengesahan Unit</div>
+                <p class="text-slate-600 mt-1">Lengkapi surat pengantar &amp; tanda tangan Kepala Sekolah / atasan langsung.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-100">
+                <div class="w-6 h-6 rounded-full bg-disdik-navy text-white font-bold flex items-center justify-center mb-2">3</div>
+                <div class="font-bold text-disdik-navy">Verifikasi PIC</div>
+                <p class="text-slate-600 mt-1">Serahkan berkas sesuai staf pengelola (PIC) wilayah kecamatan/sekolah Anda.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200">
+                <div class="w-6 h-6 rounded-full bg-disdik-gold text-white font-bold flex items-center justify-center mb-2">4</div>
+                <div class="font-bold text-disdik-navy">Tindak Lanjut</div>
+                <p class="text-slate-600 mt-1">Pencatatan agenda, disposisi pimpinan, dan penerbitan surat/usulan kepegawaian.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TOAST NOTIFICATION (Pengganti alert()) -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 no-print">
+    <div class="bg-disdik-navy text-white px-4 py-3 rounded-2xl shadow-xl border border-blue-700 flex items-center gap-3 text-xs sm:text-sm max-w-sm">
+      <span class="w-6 h-6 rounded-full bg-amber-400 text-disdik-navy font-bold flex items-center justify-center shrink-0">✓</span>
+      <span id="toast-message">Informasi berhasil disalin ke papan klip.</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-disdik-navy text-blue-100 border-t border-blue-900 mt-12 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-blue-800/80">
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 p-1.5 flex items-center justify-center">
+              <svg viewBox="0 0 120 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M60 76C45 64 25 62 10 68L16 40C31 35 47 38 60 50V76Z" fill="#60A5FA" />
+                <path d="M60 76C75 64 95 62 110 68L104 38C89 35 73 39 60 50V76Z" fill="#3B82F6" />
+                <path d="M77 41C87 31 95 20 101 10L104 38C95 37 85 38 77 41Z" fill="#FBBF24" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-extrabold text-white text-base">Dinas Pendidikan Kota Makassar</h4>
+              <p class="text-xs text-amber-300 font-medium">Sub Bagian Umum dan Kepegawaian</p>
+            </div>
+          </div>
+          <p class="text-xs text-blue-200 leading-relaxed">
+            Jl. A.P. Pettarani No. 62 Kel. Tamamaung Kec. Panakkukang, Kota Makassar 90231, Sulawesi Selatan.<br />
+            Email: disdikkotamks@gmail.com • Jam Layanan: 07.30 – 16.00 WITA
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-2.5">
+          <h5 class="text-xs font-bold uppercase tracking-wider text-amber-400">Navigasi Cepat</h5>
+          <ul class="space-y-1.5 text-xs">
+            <li><button type="button" onclick="switchTab('beranda')" class="hover:text-white transition">• Data Satuan Pendidikan Kota Makassar</button></li>
+            <li><button type="button" onclick="switchTab('layanan')" class="hover:text-white transition">• Ceklis Persyaratan KGB, Pensiun, Cuti &amp; KP</button></li>
+            <li><button type="button" onclick="switchTab('petugas')" class="hover:text-white transition">• Direktori Petugas Pengelola (PIC Sekolah)</button></li>
+            <li><button type="button" onclick="switchTab('format')" class="hover:text-white transition">• Contoh Format Surat Kepegawaian</button></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5">
+          <h5 class="text-xs font-bold uppercase tracking-wider text-amber-400">Tentang Portal Ini</h5>
+          <div class="p-3.5 rounded-2xl bg-blue-950/60 border border-blue-800 text-xs text-blue-200 leading-relaxed">
+            Aplikasi ini merupakan <strong class="text-white">Inovasi Digitalisasi Pusat Informasi Layanan Kepegawaian</strong> untuk memudahkan akses informasi persyaratan dan pemetaan petugas pengelola pada Sub Bagian Umum dan Kepegawaian Dinas Pendidikan Kota Makassar.
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-blue-300">
+        <p>© 2026 Dinas Pendidikan Kota Makassar — Sub Bagian Umum dan Kepegawaian.</p>
+        <p>Inovasi Pelayanan Publik &amp; Digitalisasi Informasi Kepegawaian</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT APPLICATION LOGIC -->
+  <script>
+    // =========================================================================
+    // 1. DATA SATUAN PENDIDIKAN KOTA MAKASSAR (REFERENSI KEMENDIKDASMEN)
+    // =========================================================================
+    const satpenData = [
+      {
+        code: 'PAUD',
+        title: 'Pendidikan Anak Usia Dini',
+        desc: 'TK, KB, TPA, dan SPS Negeri & Swasta se-Kota Makassar.',
+        badgeColor: 'bg-amber-50 text-amber-700 border-amber-200',
+        url: 'https://referensi.data.kemendikdasmen.go.id/satpen/paud/196000%20%20/2?jalur=all&status=all'
+      },
+      {
+        code: 'DIKDAS',
+        title: 'Pendidikan Dasar (SD & SMP)',
+        desc: 'Satuan pendidikan jenjang SD dan SMP Negeri/Swasta di 15 Kecamatan.',
+        badgeColor: 'bg-blue-50 text-disdik-blue border-blue-200',
+        url: 'https://referensi.data.kemendikdasmen.go.id/satpen/dikdas/196000/2?jalur=jf&status=all'
+      },
+      {
+        code: 'DIKMAS',
+        title: 'Pendidikan Masyarakat',
+        desc: 'PKBM, SKB Ujung Pandang, SKB Biringkanaya, dan Lembaga Kursus.',
+        badgeColor: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        url: 'https://referensi.data.kemendikdasmen.go.id/satpen/dikmas/196000/2?jalur=jn&status=all'
+      },
+      {
+        code: 'DIKMEN',
+        title: 'Pendidikan Menengah',
+        desc: 'Referensi data SMA, SMK, dan SLB wilayah Kota Makassar.',
+        badgeColor: 'bg-sky-50 text-sky-700 border-sky-200',
+        url: 'https://referensi.data.kemendikdasmen.go.id/satpen/dikmen/196000/2?jalur=jf&status=all'
+      },
+      {
+        code: 'DIKTI',
+        title: 'Pendidikan Tinggi',
+        desc: 'Referensi data perguruan tinggi di wilayah Kota Makassar.',
+        badgeColor: 'bg-slate-100 text-slate-700 border-slate-200',
+        url: 'https://referensi.data.kemendikdasmen.go.id/satpen/dikti/196000/2?jalur=jf&status=all'
+      }
+    ];
+
+    // =========================================================================
+    // 2. DATA 7 LAYANAN KEPEGAWAIAN & PERSYARATAN BERKAS
+    // =========================================================================
+    const servicesData = [
+      {
+        id: 'kgb',
+        shortTitle: 'Kenaikan Gaji Berkala (KGB)',
+        title: 'Layanan Kenaikan Gaji Berkala (KGB)',
+        category: 'Hak Keuangan & Karier',
+        summary: 'Pengusulan kenaikan gaji berkala bagi ASN di lingkungan Dinas Pendidikan Kota Makassar.',
+        notes: [
+          'Pastikan masa kerja golongan sesuai dengan jadwal KGB berikutnya (setiap 2 tahun sekali).',
+          'Serahkan berkas melalui petugas pengelola (PIC) kecamatan/sekolah masing-masing.'
+        ],
+        sections: [
+          {
+            groupTitle: 'Persyaratan Dokumen KGB',
+            items: [
+              'KGB Lama (Surat Pemberitahuan Kenaikan Gaji Berkala terakhir)',
+              'SK Kenaikan Pangkat Terakhir',
+              'Surat Keterangan Pensiun (jika relevan / lampiran pendukung)'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'pensiun',
+        shortTitle: 'Permohonan Pensiun',
+        title: 'Permohonan Pensiun (BUP / Hak Pensiun PNS)',
+        category: 'Purna Tugas ASN',
+        summary: 'Kelengkapan administrasi pengajuan permohonan pensiun sebagai Pegawai Negeri Sipil karena telah memenuhi syarat usia dan masa kerja.',
+        notes: [
+          'Seluruh dokumen fotokopi agar disusun rapi sesuai urutan dan dilegalisir sesuai ketentuan kepegawaian.',
+          'Lampirkan Surat Keterangan Cerai atau Surat Keterangan Kematian apabila terdapat perubahan status keluarga.'
+        ],
+        sections: [
+          {
+            groupTitle: '14 Kelengkapan Administrasi Permohonan Pensiun',
+            items: [
+              'Surat Permohonan Pensiun sebagai Pegawai Negeri Sipil (mencantumkan TMT bulan/tahun pensiun)',
+              'Fotokopi SK Pengangkatan Pertama sebagai CPNS',
+              'Fotokopi SK PNS',
+              'Fotokopi SK Terakhir (SK Pangkat Terakhir)',
+              'SKP (Sasaran Kinerja Pegawai) Tahun Terakhir',
+              'Daftar Susunan Keluarga yang disahkan',
+              'Fotokopi Akta Nikah (disahkan oleh KUA)',
+              'Akta Kelahiran Anak (yang masih menjadi tanggungan)',
+              'Fotokopi KTP Istri dan Suami',
+              'Ijazah Terakhir dan Transkrip Nilai',
+              'Kartu Keluarga (KK) terbaru',
+              'Fotokopi Buku Taspen',
+              'Surat Keterangan Cerai / Surat Keterangan Kematian (bila ada)',
+              'Fotokopi Buku Rekening aktif'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'cuti',
+        shortTitle: 'Surat Izin Cuti (PNS & PPPK)',
+        title: 'Pengajuan Surat Izin Cuti (PNS & PPPK)',
+        category: 'Disiplin & Kehadiran',
+        summary: 'Pengajuan cuti tahunan, cuti besar, cuti sakit, cuti melahirkan, cuti karena alasan penting, maupun cuti di luar tanggungan negara bagi PNS dan PPPK.',
+        notes: [
+          'Formulir Permohonan Cuti wajib memuat Data Pegawai, Jenis Cuti, Alasan Cuti, Lamanya Cuti, Catatan Cuti (N-2, N-1, N), Alamat & Telepon selama menjalankan cuti, serta Pertimbangan Atasan Langsung (Kepala Sekolah).',
+          'Rekap Absensi Tahun Berjalan wajib ditandatangani dan distempel oleh Kepala Sekolah.'
+        ],
+        sections: [
+          {
+            groupTitle: 'Dokumen Pengajuan Cuti PNS & PPPK',
+            items: [
+              'Surat Pengantar dari Kepala Sekolah / Unit Kerja ditujukan kepada Kepala Dinas Pendidikan Kota Makassar',
+              'Formulir Permohonan Cuti yang telah diisi lengkap dan ditandatangani pemohon serta Kepala Sekolah (Atasan Langsung)',
+              'Rekap Absensi Tahun Berjalan (memuat rincian Jumlah Hari Kerja, Hadir, Cuti, Sakit, Izin, dan TK per bulan)'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'izin-belajar',
+        shortTitle: 'Surat Izin Belajar (S2/S3)',
+        title: 'Pengajuan Surat Izin Belajar (Jenjang S2 / S3)',
+        category: 'Pengembangan Kompetensi',
+        summary: 'Persyaratan administrasi penerbitan Surat Izin Belajar bagi pegawai yang melanjutkan pendidikan ke jenjang Magister (S2) atau Doktor (S3).',
+        notes: [
+          'Perkuliahan dilaksanakan di luar jam kerja dinas dan tidak mengganggu pelaksanaan tugas pokok di sekolah/instansi.',
+          'Program studi wajib memiliki akreditasi resmi (contoh: LAMDIK / BAN-PT).'
+        ],
+        sections: [
+          {
+            groupTitle: '8 Persyaratan Surat Izin Belajar',
+            items: [
+              'Surat Usulan dari Kepala Dinas Pendidikan Kota Makassar',
+              'Surat Rekomendasi dari Kepala Dinas Pendidikan Kota Makassar',
+              'Fotokopi SK Pangkat Terakhir',
+              'Surat Pernyataan bermeterai sesuai ketentuan',
+              'Fotokopi Ijazah Terakhir yang dilegalisir',
+              'Bukti Lulus Seleksi dari kampus atau Surat Keterangan Kuliah aktif',
+              'Jadwal Pelajaran / Kuliah yang ditandatangani oleh Pimpinan Lembaga Pendidikan / Kampus',
+              'Sertifikat / Keterangan Akreditasi Program Studi'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'pencantuman-gelar',
+        shortTitle: 'Pencantuman Gelar',
+        title: 'Usulan Pencantuman Gelar Akademik',
+        category: 'Pengembangan Kompetensi',
+        summary: 'Persyaratan pengusulan pencantuman gelar pendidikan baru ke dalam data kepegawaian resmi ASN.',
+        notes: [
+          'Pastikan data mahasiswa/lulusan telah terverifikasi dan terdaftar pada pangkalan data PDPT / PDDikti.'
+        ],
+        sections: [
+          {
+            groupTitle: '7 Syarat Pencantuman Gelar',
+            items: [
+              'Ijazah terakhir yang diperoleh',
+              'SK PNS',
+              'SK CPNS',
+              'SK Terakhir (SK Pangkat Terakhir)',
+              'Surat Izin Belajar / Tugas Belajar / Surat Tugas Telah Menyelesaikan Pendidikan dari SKPD',
+              'SKP Terakhir Legalisir',
+              'Bukti Terdaftar pada PDPT / PDDikti'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'kenaikan-pangkat',
+        shortTitle: 'Kenaikan Pangkat (PDF Kolektif)',
+        title: 'Lampiran Dokumen Scan PDF Kenaikan Pangkat',
+        category: 'Karier & Kepangkatan',
+        summary: 'Persyaratan dokumen digital (Scan PDF) untuk pengusulan Kenaikan Pangkat Reguler, Fungsional (Guru), Struktural, maupun Penyesuaian Ijazah (PI).',
+        notes: [
+          'SEMUA BERKAS DALAM BENTUK FILE PDF/SCAN dengan kapasitas di bawah 1 MB/file (khusus file "PAK GABUNGAN" di bawah 2 MB/file) untuk mengefisienkan penginputan.',
+          'BERKAS DIBUAT KOLEKTIF (bukan diserahkan terpisah per orang).',
+          'Bagi PNS yang akan menyesuaikan gelar, silakan melakukan permohonan "Penyesuaian Gelar" pada BULAN GANJIL ke Bidang Diklat BKPSDMD Kota Makassar.',
+          'Untuk PNS Pejabat Fungsional tertentu yang sekaligus naik/alih jenjang jabatan agar menyetor berkas tersebut LEBIH AWAL mendahului berkas kenaikan pangkat.'
+        ],
+        sections: [
+          {
+            groupTitle: 'A. Dokumen Wajib (Semua Kategori)',
+            items: [
+              'Scan PDF SK CPNS (< 1 MB)',
+              'Scan PDF SK PNS (< 1 MB)',
+              'Scan PDF SK Pangkat Terkini (< 1 MB)',
+              'Scan PDF Ijazah & Transkrip Nilai (< 1 MB)',
+              'Scan PDF SKP 2 Tahun Terakhir (< 1 MB)',
+              'Scan PDF Dokumen Mutasi (jika memiliki riwayat mutasi)'
+            ]
+          },
+          {
+            groupTitle: 'B. Dokumen Pendukung Fungsional (Guru / JFT)',
+            items: [
+              'Scan PDF PAK Integrasi',
+              'Scan PDF PAK Konversi Tahun Sebelumnya',
+              'Scan PDF PAK Gabungan (PAK Integrasi + PAK Konversi Tahun Sebelumnya + PAK Konvensional Terakhir — kapasitas < 2 MB)',
+              'Scan PDF SK Kenaikan Jabatan Fungsional Terkini',
+              'Scan PDF Sertifikat Diklat / UKOM (bagi yang naik / alih jenjang jabatan)',
+              'Scan PDF Sertifikat Pendidik (khusus Guru)'
+            ]
+          },
+          {
+            groupTitle: 'C. Dokumen Pendukung Struktural / Eselon',
+            items: [
+              'Scan PDF SK Pelantikan Jabatan Terkini',
+              'Scan PDF Surat Pernyataan Pelantikan'
+            ]
+          },
+          {
+            groupTitle: 'D. Dokumen Pendukung Penyesuaian Ijazah (PI) / Gelar',
+            items: [
+              'Scan PDF Surat Izin Belajar / Tugas Belajar',
+              'Scan PDF Keterangan PDPT / PDDikti',
+              'Scan PDF Ijazah & Transkrip Nilai Terbaru',
+              'Scan PDF Keterangan Akreditasi Prodi',
+              'Scan PDF Sertifikat Lulus Ujian Penyesuaian Ijazah (bagi PI)',
+              'Scan PDF Uraian Tugas yang ditetapkan Pejabat setingkat Eselon II (bagi PI)'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'mutasi',
+        shortTitle: 'Mutasi Pegawai',
+        title: 'Layanan Administrasi Mutasi Pegawai',
+        category: 'Perpindahan & Penempatan',
+        summary: 'Proses administrasi mutasi/perpindahan tugas pegawai melalui alur disposisi pimpinan untuk ditindaklanjuti Dinas Pendidikan Kota Makassar.',
+        notes: [
+          'Berkas permohonan mutasi masuk melalui bagian persuratan/agenda untuk mendapatkan lembar disposisi pimpinan sebelum diproses oleh Sub Bagian Umum dan Kepegawaian.'
+        ],
+        sections: [
+          {
+            groupTitle: 'Kelengkapan Alur Mutasi',
+            items: [
+              'Surat Permohonan / Pengantar Mutasi beserta lampiran pendukung kepegawaian',
+              'Lembar Disposisi Pimpinan yang telah ditandatangani untuk ditindaklanjuti oleh Dinas Pendidikan Kota Makassar'
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. DATA 20 STAF ASN PENGELOLA SUB BAGIAN UMUM DAN KEPEGAWAIAN
+    // =========================================================================
+    const staffData = [
+      {
+        no: 1,
+        name: 'Hj. Sitti Hanidah, SE, M.Si',
+        jabatan: 'ASN',
+        kecamatan: 'Tamalanrea',
+        tags: ['SD Negeri/Swasta Tamalanrea', 'KGB', 'Pensiun', 'Kenaikan Pangkat'],
+        tugas: 'Mengelola Data SD Negeri Swasta Kec. Tamalanrea meliputi KGB, Pensiun, Kenaikan Pangkat, serta Surat lainnya yang terkait Kepegawaian. Melaksanakan tugas kedinasan lain yang diberikan oleh atasan.'
+      },
+      {
+        no: 2,
+        name: 'Rahmawaty Gaffar, SE',
+        jabatan: 'ASN',
+        kecamatan: 'Rappocini',
+        tags: ['Dinas Pendidikan', 'SD Rappocini', 'SMPN 26', 'SMPN 54', 'SMPN 55'],
+        tugas: 'Mengelola Data Dinas Pendidikan, SD Negeri Swasta Kec. Rappocini dan SMP Negeri 26, 54, 55, meliputi KGB, Pensiun, Kenaikan Pangkat, serta Surat lainnya yang terkait Kepegawaian. Melaksanakan tugas kedinasan lain yang diberikan oleh atasan.'
+      },
+      {
+        no: 3,
+        name: 'Jusmawati, S.Pd',
+        jabatan: 'ASN',
+        kecamatan: 'SIMPEG',
+        tags: ['Data Kepegawaian', 'E-Kinerja', 'SIMPEG'],
+        tugas: 'Mengelola Data Kepegawaian, Mengelola E-Kinerja dan SIMPEG. Melaksanakan tugas kedinasan lain yang diberikan oleh atasan.'
+      },
+      {
+        no: 4,
+        name: 'Ambo Rappe, S.Sos',
+        jabatan: 'ASN',
+        kecamatan: 'Bontoala',
+        tags: ['SD Bontoala', 'SMP Negeri 10', 'SMPN 10'],
+        tugas: 'Mengelola Data SD Negeri Swasta Kec. Bontoala dan SMP Negeri 10 meliputi KGB, Pensiun, Kenaikan Pangkat, serta Surat lainnya yang terkait Kepegawaian. Melaksanakan tugas kedinasan lain yang diberikan oleh atasan.'
+      },
+      {
+        no: 5,
+        name: 'Haeruddin',
+        jabatan: 'ASN',
+        kecamatan: 'Mariso',
+        tags: ['SD Mariso', 'SMP Negeri 29', 'SMPN 29'],
+        tugas: 'Mengelola Data SD Negeri Swasta Kec. Mariso dan SMP Negeri 29 meliputi KGB, Pensiun, Kenaikan Pangkat, serta Surat lainnya yang terkait Kepegawaian. Melaksanakan tugas kedinasan lain yang diberikan oleh atasan.'
+      },
+      {
+        no: 6,
+        name: 'Ria Fitriani Pallalo, S.Kom',
+        jabatan: 'ASN',
+        kecamatan: 'Tallo',
+        tags: ['SD Tallo', 'SMP Negeri 45', 'SMP Negeri 46', 'SMPN 45', 'SMPN 46'],
+        tugas: 'Mengelola Data SD Negeri Swasta Kec. Tallo dan SMP Negeri 45, 46 meliputi KGB, Pensiun, Kenaikan Pangkat, serta Surat lainnya yang terkait Kepegawaian. Melaksanakan tugas kedinasan lain yang diberikan oleh atasan.'
+      },
+      {
+        no: 7,
+        name: 'Muhammad Nur Hasbi Yuswanto, S.Kom',
+        jabatan: 'ASN',
+        kecamatan: 'Wajo',
+        tags: ['SD Wajo', 'SMP Negeri 40', 'SMPN 40', 'Humas'],
+        tugas: 'Mengelola Data SD Negeri Swasta Kec. Wajo, SMP Negeri 40 meliputi KGB, Pensiun, Kenaikan Pangkat, serta Surat lainnya yang terkait Kepegawaian. Humas. Melaksanakan tugas kedinasan lain yang diberikan oleh atasan.'
+      },
+      {
+        no: 8,
+        name: 'Irwanto Anwar, SM',
+        jabatan: 'ASN',
+        kecamatan: 'Manggala',
+        tags: ['SD Manggala', 'SMPN 8', 'SMPN 17', 'SMPN 19', 'SMPN 20', 'SMPN 51'],
+        tugas: 'Mengelola Data SD Negeri Swasta Kec. Manggala dan SMP Negeri 8, 17, 19, 20, 51 meliputi KGB, Pensiun, Kenaikan Pangkat, serta Surat lainnya yang terkait Kepegawaian. Melaksanakan tugas kedinasan lain yang diberikan oleh atasan.'
+      },
+      {
+        no: 9,
+        name: 'Asnawi Abbas',
+        jabatan: 'ASN',
+        kecamatan: 'SMP',
+        tags: ['SMPN 9', 'SMPN 14', 'SMPN 25', 'Pengurus Barang'],
+        tugas: 'Mengelola Data SMP Negeri 9, 14, 25 meliputi KGB, Pensiun, Kenaikan Pangkat, serta Surat lainnya yang terkait Kepegawaian. Pengurus Barang. Melaksanakan tugas kedinasan lain yang diberikan oleh atasan.'
+      },
+      {
+        no: 10,
+        name: 'Wildana, S.Sos',
+        jabatan: 'ASN',
+        kecamatan: 'Ujung Pandang',
+        tags: ['SD Ujung Pandang', 'SMPN 2', 'SMPN 5', 'SMPN 6', 'SMPN 41', 'SMPN 53'],
+        tugas: 'Mengelola Data SD Negeri Swasta Kec. Ujung Pandang dan SMP Negeri 2, 5, 6, 41, 53 meliputi KGB, Pensiun, Kenaikan Pangkat, serta Surat lainnya yang terkait Kepegawaian. Melaksanakan tugas kedinasan lain yang diberikan oleh atasan.'
+      },
+      {
+        no: 11,
+        name: 'Misnawati, S.Pd',
+        jabatan: 'ASN',
+        kecamatan: 'Makassar',
+        tags: ['SD Kec. Makassar', 'TK / PAUD'],
+        tugas: 'Mengelola Data SD Kec. Makassar dan TK meliputi KGB, Pensiun, Kenaikan Pangkat, serta Surat lainnya yang terkait Kepegawaian. Melaksanakan tugas kedinasan lain yang diberikan oleh atasan.'
+      },
+      {
+        no: 12,
+        name: 'Harsya Wardhana',
+        jabatan: 'ASN',
+        kecamatan: 'SMP',
+        tags: ['SMPN 7, 13, 21, 22, 28, 33, 47, 48', 'SKB Ujung Pandang', 'SKB Biringkanaya'],
+        tugas: 'Mengelola Data SMP Negeri 7, 13, 21, 22, 28, 33, 47, 48, dan SKB Ujung Pandang, SKB Biringkanaya meliputi KGB, Pensiun, Kenaikan Pangkat, serta Surat lainnya yang terkait Kepegawaian.'
+      },
+      {
+        no: 13,
+        name: 'Indah Wulansari M, S.Sos',
+        jabatan: 'ASN',
+        kecamatan: 'Biringkanaya',
+        tags: ['SD Biringkanaya', 'SMPN 31', 'SMPN 32', 'SMPN 35'],
+        tugas: 'Mengelola Data SD Negeri Swasta Kec. Biringkanaya dan SMP Negeri 31, 32, 35 meliputi KGB, Pensiun, Kenaikan Pangkat, serta Surat lainnya yang terkait Kepegawaian. Melaksanakan tugas kedinasan lain yang diberikan oleh atasan.'
+      },
+      {
+        no: 14,
+        name: 'Andriani Ersa',
+        jabatan: 'ASN',
+        kecamatan: 'Panakkukang',
+        tags: ['SD Panakkukang', 'SMPN 1', 'SMPN 3', 'SMPN 23', 'SMPN 52', 'Membantu Pengurus Barang'],
+        tugas: 'Mengelola Data SD Negeri Swasta Kec. Panakkukang, SMPN 1, 3, 23, 52 meliputi KGB, Pensiun, Kenaikan Pangkat, serta Surat lainnya yang terkait Kepegawaian. Membantu Pengurus Barang. Melaksanakan tugas kedinasan lain yang diberikan oleh atasan.'
+      },
+      {
+        no: 15,
+        name: 'Ainun Sari',
+        jabatan: 'ASN',
+        kecamatan: 'Tamalate',
+        tags: ['SD Tamalate', 'SMPN 24', 'SMPN 27'],
+        tugas: 'Mengelola Data SD Negeri Swasta Kec. Tamalate dan SMP Negeri 24, 27 meliputi KGB, Pensiun, Kenaikan Pangkat, serta Surat lainnya yang terkait Kepegawaian. Melaksanakan tugas kedinasan lain yang diberikan oleh atasan.'
+      },
+      {
+        no: 16,
+        name: 'Laily Nurzlikh Azis, S.Kom',
+        jabatan: 'ASN',
+        kecamatan: 'Mamajang',
+        tags: ['SD Mamajang', 'SMPN 49', 'SMPN 50'],
+        tugas: 'Mengelola Data SD Negeri Swasta Kec. Mamajang dan SMP Negeri 49, 50 meliputi KGB, Pensiun, Kenaikan Pangkat, serta Surat lainnya yang terkait Kepegawaian. Melaksanakan tugas kedinasan lain yang diberikan oleh atasan.'
+      },
+      {
+        no: 17,
+        name: 'Amalia Dwi Aprilita',
+        jabatan: 'ASN',
+        kecamatan: 'Ujung Tanah',
+        tags: ['SD Ujung Tanah', 'SMPN 38', 'SMPN 39', 'Humas'],
+        tugas: 'Mengelola Data SD Negeri Swasta Kec. Ujung Tanah dan SMP Negeri 38, 39 meliputi KGB, Pensiun, Kenaikan Pangkat, serta Surat lainnya yang terkait Kepegawaian. Humas. Melaksanakan tugas kedinasan lain yang diberikan oleh atasan.'
+      },
+      {
+        no: 18,
+        name: 'Zulfikar',
+        jabatan: 'ASN',
+        kecamatan: 'SMP',
+        tags: ['SMPN 4, 15, 18, 37, 44', 'SMP Swasta', 'Humas'],
+        tugas: 'Mengelola Data SMP Negeri 4, 15, 18, 37, 44, dan SMP Swasta meliputi KGB, Pensiun, Kenaikan Pangkat, serta Surat lainnya yang terkait Kepegawaian. Humas. Melaksanakan tugas kedinasan lain yang diberikan oleh atasan.'
+      },
+      {
+        no: 19,
+        name: 'Agussalim',
+        jabatan: 'ASN',
+        kecamatan: 'SMP',
+        tags: ['SMPN 16, 34, 36, 42, 43', 'Driver'],
+        tugas: 'Mengelola Data SMP Negeri 16, 34, 36, 42, 43 meliputi KGB, Pensiun, Kenaikan Pangkat, serta Surat lainnya yang terkait Kepegawaian. Driver. Melaksanakan tugas kedinasan lain yang diberikan oleh atasan.'
+      },
+      {
+        no: 20,
+        name: 'Fitri',
+        jabatan: 'ASN',
+        kecamatan: 'Penilik',
+        tags: ['Penilik & Pengawas', 'SMPN 11', 'SMPN 12', 'SMPN 30'],
+        tugas: 'Mengelola Data Penilik dan Pengawas, dan SMP Negeri 11, 12, 30 meliputi KGB, Pensiun, Kenaikan Pangkat, serta Surat lainnya yang terkait Kepegawaian.'
+      }
+    ];
+
+    // =========================================================================
+    // 4. DATA CONTOH FORMAT SURAT & DOKUMEN RESMI
+    // =========================================================================
+    const templatesData = [
+      {
+        id: 'surat-pengantar-cuti',
+        label: 'Surat Pengantar Cuti (PNS & PPPK)',
+        rawText: `PEMERINTAH KOTA MAKASSAR
+UPTD SPF [NAMA SEKOLAH] MAKASSAR
+Alamat: [Alamat Lengkap Sekolah, Kelurahan, Kecamatan, Telepon/WA, Email]
+
+Makassar, [Tanggal Bulan Tahun]
+Kepada
+Yth. Kepala Dinas Pendidikan Kota Makassar
+di-
+    Makassar
+
+SURAT PENGANTAR
+Nomor : 800 / [Nomor Surat] / [Kode Sekolah] / [Bulan Romawi] / 2026
+
+No. | Uraian | Banyaknya | Keterangan
+1.  | Permohonan Cuti PNS / PPPK a.n. [Nama Lengkap Pegawai], NIP. [NIP Pegawai] | 1 (Satu) Rangkap | Dikirim dengan hormat untuk diketahui atasan
+
+Kepala UPTD SPF [Nama Sekolah],
+[Nama Kepala Sekolah]
+Pangkat: [Pangkat/Golongan]
+NIP. [NIP Kepala Sekolah]`,
+        renderHTML: () => `
+          <div class="bg-white max-w-3xl mx-auto p-6 sm:p-10 rounded-xl shadow-sm border border-slate-300 font-serif text-slate-900 text-xs sm:text-sm space-y-5">
+            <div class="text-center border-b-4 border-double border-slate-900 pb-3">
+              <div class="font-bold text-sm sm:text-base tracking-wide">PEMERINTAH KOTA MAKASSAR</div>
+              <div class="font-extrabold text-base sm:text-lg">UPTD SPF [NAMA SEKOLAH NEGERI] MAKASSAR</div>
+              <div class="text-xs text-slate-600 mt-0.5">Alamat : Jl. [Nama Jalan] Makassar • Telepon/WA : [Nomor HP] • Email : [emailsekolah@gmail.com]</div>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-between gap-4 pt-1">
+              <div></div>
+              <div class="sm:w-64 space-y-1">
+                <div>Makassar, [Tanggal Bulan Tahun]</div>
+                <div>Kepada</div>
+                <div>Yth. <strong>Kepala Dinas Pendidikan Kota Makassar</strong></div>
+                <div class="pl-4">di -</div>
+                <div class="pl-8 font-semibold">Makassar</div>
+              </div>
+            </div>
+            <div class="text-center space-y-0.5 pt-2">
+              <div class="font-bold underline tracking-wider text-sm sm:text-base">SURAT PENGANTAR</div>
+              <div class="text-xs sm:text-sm">Nomor : 800 / [No. Agenda] / [Kode Sekolah] / [Bulan] / 2026</div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse border border-slate-800 text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-slate-100">
+                    <th class="border border-slate-800 px-3 py-2 w-12 text-center">No.</th>
+                    <th class="border border-slate-800 px-3 py-2 text-left">Uraian</th>
+                    <th class="border border-slate-800 px-3 py-2 w-36 text-center">Banyaknya</th>
+                    <th class="border border-slate-800 px-3 py-2 w-44 text-left">Keterangan</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="border border-slate-800 px-3 py-4 text-center align-top">1</td>
+                    <td class="border border-slate-800 px-3 py-4 align-top">
+                      <div class="font-bold">Permohonan Cuti PNS / PPPK</div>
+                      <div class="mt-2">[Nama Lengkap Pegawai beserta Gelar]</div>
+                      <div>NIP. [19xxxxxxxxxxxxxxxx]</div>
+                    </td>
+                    <td class="border border-slate-800 px-3 py-4 text-center align-top">1 (Satu Rangkap)</td>
+                    <td class="border border-slate-800 px-3 py-4 align-top">Dikirim dengan hormat untuk diketahui atasan</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="flex justify-end pt-4">
+              <div class="w-64 space-y-12">
+                <div>Kepala UPTD SPF [Nama Sekolah],</div>
+                <div>
+                  <div class="font-bold underline">[Nama Kepala Sekolah, Gelar]</div>
+                  <div>Pangkat : [Pangkat / Golongan]</div>
+                  <div>NIP. [NIP Kepala Sekolah]</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'formulir-cuti',
+        label: 'Formulir Permohonan Cuti Pegawai',
+        rawText: `Makassar, [Tanggal Bulan Tahun]
+Kepada Yth. Kepala BKPSDMD Kota Makassar
+di - Makassar
+
+FORMULIR PERMINTAAN DAN PEMBERIAN CUTI
+I. DATA PEGAWAI: Nama, NIP, Jabatan, Masa Kerja, Unit Kerja
+II. JENIS CUTI YANG DIAMBIL: 1. Cuti Tahunan | 2. Cuti Besar | 3. Cuti Sakit | 4. Cuti Melahirkan | 5. Cuti Karena Alasan Penting | 6. Cuti Di Luar Tanggungan Negara
+III. ALASAN CUTI: [Uraian alasan cuti]
+IV. LAMANYA CUTI: Selama [Jumlah] Hari, Mulai tanggal [Tanggal Mulai s.d. Selesai]
+V. CATATAN CUTI: Cuti Tahunan (N-2, N-1, N)
+VI. ALAMAT SELAMA MENJALANKAN CUTI: [Alamat & Nomor Telepon]
+VII. PERTIMBANGAN ATASAN LANGSUNG: Disetujui / Perubahan / Ditangguhkan / Tidak Disetujui (Kepala Sekolah)
+VIII. KEPUTUSAN PEJABAT YANG BERWENANG MEMBERIKAN CUTI: Kepala Dinas Pendidikan Kota Makassar`,
+        renderHTML: () => `
+          <div class="bg-white max-w-3xl mx-auto p-6 sm:p-8 rounded-xl shadow-sm border border-slate-300 font-sans text-slate-900 text-xs space-y-3">
+            <div class="flex justify-end">
+              <div class="w-64 space-y-0.5 text-xs">
+                <div>Makassar, [Bulan Tahun]</div>
+                <div>Kepada</div>
+                <div>Yth. <strong>Kepala BKPSDMD Kota Makassar</strong></div>
+                <div class="pl-4">di - Makassar</div>
+              </div>
+            </div>
+            <table class="w-full border-collapse border border-slate-800">
+              <tr class="bg-slate-100 font-bold"><td colspan="4" class="border border-slate-800 px-2.5 py-1.5">I. DATA PEGAWAI</td></tr>
+              <tr>
+                <td class="border border-slate-800 px-2.5 py-1 w-24">Nama</td>
+                <td class="border border-slate-800 px-2.5 py-1">[Nama Lengkap Pegawai]</td>
+                <td class="border border-slate-800 px-2.5 py-1 w-24">NIP</td>
+                <td class="border border-slate-800 px-2.5 py-1">[NIP Pegawai]</td>
+              </tr>
+              <tr>
+                <td class="border border-slate-800 px-2.5 py-1">Jabatan</td>
+                <td class="border border-slate-800 px-2.5 py-1">[Guru Ahli Pertama / Jabatan]</td>
+                <td class="border border-slate-800 px-2.5 py-1">Masa Kerja</td>
+                <td class="border border-slate-800 px-2.5 py-1">[X] Tahun</td>
+              </tr>
+              <tr>
+                <td class="border border-slate-800 px-2.5 py-1">Unit Kerja</td>
+                <td colspan="3" class="border border-slate-800 px-2.5 py-1">[UPTD SPF Sekolah ... Kec. ... Kota Makassar]</td>
+              </tr>
+            </table>
+            <table class="w-full border-collapse border border-slate-800">
+              <tr class="bg-slate-100 font-bold"><td colspan="4" class="border border-slate-800 px-2.5 py-1.5">II. JENIS CUTI YANG DIAMBIL</td></tr>
+              <tr>
+                <td class="border border-slate-800 px-2.5 py-1">1. Cuti Tahunan</td>
+                <td class="border border-slate-800 px-2.5 py-1 w-10 text-center">[ ]</td>
+                <td class="border border-slate-800 px-2.5 py-1">2. Cuti Besar</td>
+                <td class="border border-slate-800 px-2.5 py-1 w-10 text-center">[ ]</td>
+              </tr>
+              <tr>
+                <td class="border border-slate-800 px-2.5 py-1">3. Cuti Sakit</td>
+                <td class="border border-slate-800 px-2.5 py-1 text-center">[ ]</td>
+                <td class="border border-slate-800 px-2.5 py-1">4. Cuti Melahirkan</td>
+                <td class="border border-slate-800 px-2.5 py-1 text-center">[ ]</td>
+              </tr>
+              <tr>
+                <td class="border border-slate-800 px-2.5 py-1">5. Cuti Karena Alasan Penting</td>
+                <td class="border border-slate-800 px-2.5 py-1 text-center">[✓]</td>
+                <td class="border border-slate-800 px-2.5 py-1">6. Cuti Di Luar Tanggungan Negara</td>
+                <td class="border border-slate-800 px-2.5 py-1 text-center">[ ]</td>
+              </tr>
+            </table>
+            <table class="w-full border-collapse border border-slate-800">
+              <tr class="bg-slate-100 font-bold"><td colspan="4" class="border border-slate-800 px-2.5 py-1.5">III. ALASAN CUTI &amp; IV. LAMANYA CUTI</td></tr>
+              <tr>
+                <td class="border border-slate-800 px-2.5 py-1.5" colspan="4">Alasan: [Tuliskan alasan pengajuan cuti secara jelas]</td>
+              </tr>
+              <tr>
+                <td class="border border-slate-800 px-2.5 py-1 w-24">Selama</td>
+                <td class="border border-slate-800 px-2.5 py-1">[X] Hari</td>
+                <td class="border border-slate-800 px-2.5 py-1 w-28">Mulai tanggal</td>
+                <td class="border border-slate-800 px-2.5 py-1">[Tanggal Mulai s.d. Tanggal Selesai]</td>
+              </tr>
+            </table>
+            <table class="w-full border-collapse border border-slate-800">
+              <tr class="bg-slate-100 font-bold"><td colspan="4" class="border border-slate-800 px-2.5 py-1.5">VII. PERTIMBANGAN ATASAN LANGSUNG &amp; VIII. KEPUTUSAN PEJABAT BERWENANG</td></tr>
+              <tr class="text-center font-semibold">
+                <td class="border border-slate-800 py-1">DISETUJUI</td>
+                <td class="border border-slate-800 py-1">PERUBAHAN</td>
+                <td class="border border-slate-800 py-1">DITANGGUHKAN</td>
+                <td class="border border-slate-800 py-1">TIDAK DISETUJUI</td>
+              </tr>
+              <tr>
+                <td colspan="3" class="border border-slate-800 p-2.5 text-slate-500">Diisi oleh Kepala Sekolah (Atasan Langsung) &amp; Pejabat Berwenang</td>
+                <td class="border border-slate-800 p-2.5 text-center">
+                  <div class="font-bold">KEPALA SEKOLAH / KEPALA DINAS</div>
+                  <div class="mt-6 underline font-semibold">[Nama &amp; NIP Pejabat]</div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        `
+      },
+      {
+        id: 'rekap-absensi',
+        label: 'Format Rekap Absensi Tahunan',
+        rawText: `REKAP ABSENSI TAHUN 2026
+Nama     : [Nama Pegawai]
+NIP      : [NIP Pegawai]
+Golongan : [Golongan]
+
+Kolom Tabel: No | Bulan (Januari - Desember) | Jumlah Hari Kerja | Hadir | Cuti | Sakit | Izin | Tanpa Keterangan (TK) | Ket
+Disahkan oleh Kepala Sekolah dengan tanda tangan dan stempel resmi.`,
+        renderHTML: () => `
+          <div class="bg-white max-w-3xl mx-auto p-6 sm:p-8 rounded-xl shadow-sm border border-slate-300 font-serif text-slate-900 text-xs space-y-4">
+            <div class="text-center border-b-2 border-slate-900 pb-2">
+              <div class="font-bold">PEMERINTAH KOTA MAKASSAR</div>
+              <div class="font-extrabold text-sm">UPTD SPF [NAMA SEKOLAH] MAKASSAR</div>
+            </div>
+            <div class="text-center font-bold underline text-sm">REKAP ABSENSI TAHUN BERJALAN</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs">
+              <div><strong>Nama</strong> : [Nama Lengkap Pegawai]</div>
+              <div><strong>NIP</strong> : [NIP Pegawai]</div>
+              <div><strong>Golongan</strong> : [Golongan / Ruang]</div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse border border-slate-800 text-center text-xs">
+                <thead class="bg-slate-100">
+                  <tr>
+                    <th class="border border-slate-800 p-1.5">No</th>
+                    <th class="border border-slate-800 p-1.5 text-left">Bulan</th>
+                    <th class="border border-slate-800 p-1.5">Hari Kerja</th>
+                    <th class="border border-slate-800 p-1.5">Hadir</th>
+                    <th class="border border-slate-800 p-1.5">Cuti</th>
+                    <th class="border border-slate-800 p-1.5">Sakit</th>
+                    <th class="border border-slate-800 p-1.5">Izin</th>
+                    <th class="border border-slate-800 p-1.5">TK</th>
+                    <th class="border border-slate-800 p-1.5">Ket</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="border border-slate-800 p-1">1</td><td class="border border-slate-800 p-1 text-left">Januari</td><td class="border border-slate-800 p-1">20</td><td class="border border-slate-800 p-1">20</td><td class="border border-slate-800 p-1">-</td><td class="border border-slate-800 p-1">-</td><td class="border border-slate-800 p-1">-</td><td class="border border-slate-800 p-1">-</td><td class="border border-slate-800 p-1"></td></tr>
+                  <tr><td class="border border-slate-800 p-1">2</td><td class="border border-slate-800 p-1 text-left">Februari</td><td class="border border-slate-800 p-1">15</td><td class="border border-slate-800 p-1">15</td><td class="border border-slate-800 p-1">-</td><td class="border border-slate-800 p-1">-</td><td class="border border-slate-800 p-1">-</td><td class="border border-slate-800 p-1">-</td><td class="border border-slate-800 p-1"></td></tr>
+                  <tr><td class="border border-slate-800 p-1">...</td><td class="border border-slate-800 p-1 text-left">Maret s.d. Desember</td><td class="border border-slate-800 p-1">...</td><td class="border border-slate-800 p-1">...</td><td class="border border-slate-800 p-1">...</td><td class="border border-slate-800 p-1">...</td><td class="border border-slate-800 p-1">...</td><td class="border border-slate-800 p-1">...</td><td class="border border-slate-800 p-1"></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="flex justify-end pt-2">
+              <div class="w-56 space-y-10">
+                <div>Makassar, [Tanggal Bulan Tahun]<br/>Kepala Sekolah,</div>
+                <div class="font-bold underline">[Nama Kepala Sekolah]<br/><span class="font-normal no-underline">NIP. [NIP Kepala Sekolah]</span></div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'permohonan-pensiun-ib',
+        label: 'Surat Permohonan Pensiun & Izin Belajar',
+        rawText: `FORMAT RINGKAS PERMOHONAN PENSIUN PNS:
+Dengan ini mengajukan permohonan Pensiun sebagai Pegawai Negeri Sipil dengan hak pensiun karena telah memenuhi syarat usia dan kerja pensiun terhitung mulai bulan [Bulan] Tahun [Tahun].
+Lampiran:
+1. Fotokopi SK Pengangkatan Pertama sebagai CPNS
+2. Fotokopi SK PNS
+3. Fotokopi SK Terakhir
+4. SKP Tahun Terakhir
+5. Daftar Susunan Keluarga
+6. Fotokopi Akta Nikah (sahkan KUA)
+7. Akta Kelahiran Anak
+8. KTP Istri dan Suami
+9. Ijazah Terakhir dan Transkrip Nilai
+10. Kartu Keluarga
+11. Buku Taspen
+12. Surat Keterangan Cerai / Kematian (bila ada)
+13. Buku Rekening
+
+FORMAT RINGKAS PERMOHONAN IZIN BELAJAR (S2/S3):
+Jenjang Pendidikan : Strata Dua (S2) / Strata Tiga (S3)
+Program Studi      : [Nama Program Studi]
+Akreditasi         : [Nomor SK Akreditasi LAMDIK / BAN-PT]
+Lampiran: Surat Usulan Kepala Dinas, Surat Rekomendasi Kepala Dinas, Fotokopi SK Pangkat Terakhir, Surat Pernyataan, Fotokopi Ijazah Terakhir, Bukti Lulus Seleksi / Surat Keterangan Kuliah, Jadwal Kuliah ditandatangani Pimpinan Kampus, Akreditasi Prodi.`,
+        renderHTML: () => `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-300 font-serif text-slate-900 text-xs space-y-3">
+              <div class="font-bold text-sm text-disdik-navy border-b pb-2 font-sans">A. Struktur Permohonan Pensiun PNS</div>
+              <p class="leading-relaxed">
+                "Dengan ini mengajukan permohonan Pensiun sebagai Pegawai Negeri Sipil dengan hak pensiun karena telah memenuhi syarat usia dan kerja pensiun terhitung mulai bulan <strong>[Bulan] 2026</strong>."
+              </p>
+              <div class="font-semibold">Sebagai bahan persyaratan administrasi bersama ini dilampirkan:</div>
+              <ol class="list-decimal pl-5 space-y-0.5">
+                <li>Fotokopi SK Pengangkatan Pertama sebagai CPNS</li>
+                <li>Fotokopi SK PNS &amp; Fotokopi SK Terakhir</li>
+                <li>SKP Tahun Terakhir</li>
+                <li>Daftar Susunan Keluarga</li>
+                <li>Fotokopi Akta Nikah (disahkan KUA)</li>
+                <li>Akta Kelahiran Anak &amp; KTP Istri/Suami</li>
+                <li>Ijazah Terakhir &amp; Transkrip Nilai</li>
+                <li>Kartu Keluarga, Buku Taspen, &amp; Buku Rekening</li>
+                <li>Surat Keterangan Cerai / Kematian (bila ada)</li>
+              </ol>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-300 font-serif text-slate-900 text-xs space-y-3">
+              <div class="font-bold text-sm text-disdik-navy border-b pb-2 font-sans">B. Struktur Permohonan Izin Belajar (S2/S3)</div>
+              <div class="space-y-1 bg-slate-50 p-3 rounded-lg border border-slate-200">
+                <div><strong>Jenjang Pendidikan</strong> : Strata Dua (S2) / S3</div>
+                <div><strong>Program Studi</strong> : [Contoh: Pendidikan Ekonomi]</div>
+                <div><strong>Akreditasi</strong> : [Nomor SK Akreditasi Prodi]</div>
+              </div>
+              <div class="font-semibold">Sebagai bahan pertimbangan bersama ini dilampirkan:</div>
+              <ol class="list-decimal pl-5 space-y-1">
+                <li>Surat Usulan dari Kepala Dinas</li>
+                <li>Surat Rekomendasi dari Kepala Dinas</li>
+                <li>Fotokopi SK Pangkat Terakhir</li>
+                <li>Surat Pernyataan</li>
+                <li>Fotokopi Ijazah Terakhir</li>
+                <li>Bukti Lulus Seleksi (dari kampus) atau Surat Keterangan Kuliah</li>
+                <li>Jadwal Pelajaran / Kuliah yang ditandatangani oleh Pimpinan Lembaga Pendidikan</li>
+                <li>Sertifikat / Keterangan Akreditasi Prodi</li>
+              </ol>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let activeTab = 'beranda';
+    let selectedServiceId = 'kgb';
+    let selectedTemplateId = 'surat-pengantar-cuti';
+    // Menyimpan status centang per layanan: { kgb: { '0-0': true, ... }, ... }
+    const checklistState = {};
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderSatpenCards();
+      renderHomeServicesGrid();
+      renderServicePills();
+      renderSelectedService();
+      renderStaffGrid(staffData);
+      renderTemplateSelector();
+      renderSelectedTemplate();
+      updateServiceStatusBadge();
+    });
+
+    // =========================================================================
+    // TAB SWITCHING & NAVIGATION
+    // =========================================================================
+    function switchTab(tabId) {
+      activeTab = tabId;
+
+      // Sembunyikan semua panel
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.add('hidden');
+      });
+
+      // Tampilkan panel terpilih
+      const targetPanel = document.getElementById(`tab-${tabId}`);
+      if (targetPanel) {
+        targetPanel.classList.remove('hidden');
+      }
+
+      // Update style tombol desktop
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('bg-disdik-navy', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600', 'hover:text-disdik-navy', 'hover:bg-white/60');
+        } else {
+          btn.classList.remove('bg-disdik-navy', 'text-white', 'shadow-sm');
+          btn.classList.add('text-slate-600', 'hover:text-disdik-navy', 'hover:bg-white/60');
+        }
+      });
+
+      // Update style tombol mobile
+      document.querySelectorAll('.mobile-nav-btn').forEach((btn) => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('bg-blue-50', 'text-disdik-navy', 'border', 'border-blue-200');
+          btn.classList.remove('text-slate-700', 'hover:bg-slate-50');
+        } else {
+          btn.classList.remove('bg-blue-50', 'text-disdik-navy', 'border', 'border-blue-200');
+          btn.classList.add('text-slate-700', 'hover:bg-slate-50');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const mobileNav = document.getElementById('mobile-nav');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      mobileNav.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    }
+
+    function openServiceChecklist(serviceId) {
+      selectedServiceId = serviceId;
+      renderServicePills();
+      renderSelectedService();
+      switchTab('layanan');
+    }
+
+    // =========================================================================
+    // RENDER TAB 1: SATUAN PENDIDIKAN & SOROTAN LAYANAN
+    // =========================================================================
+    function renderSatpenCards() {
+      const container = document.getElementById('satpen-cards-container');
+      container.innerHTML = satpenData
+        .map(
+          (item) => `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:shadow-md hover:border-blue-200 transition p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg border ${item.badgeColor}">
+                  ${item.code}
+                </span>
+                <span class="text-[11px] font-medium text-slate-400">Kota Makassar</span>
+              </div>
+              <h4 class="font-bold text-disdik-navy text-sm leading-snug">${item.title}</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${item.desc}</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-slate-200/70">
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-disdik-navy text-disdik-blue hover:text-white border border-blue-200 hover:border-disdik-navy text-xs font-semibold transition">
+                <span>Buka Data Referensi</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function renderHomeServicesGrid() {
+      const container = document.getElementById('home-services-grid');
+      container.innerHTML = servicesData
+        .map((svc, idx) => {
+          const totalItems = svc.sections.reduce((acc, sec) => acc + sec.items.length, 0);
+          return `
+            <button type="button" onclick="openServiceChecklist('${svc.id}')" class="text-left group bg-white rounded-2xl border border-slate-200 hover:border-disdik-blue hover:shadow-md p-5 transition flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="w-8 h-8 rounded-xl bg-blue-50 group-hover:bg-disdik-navy text-disdik-blue group-hover:text-amber-400 font-extrabold text-xs flex items-center justify-center transition">
+                    0${idx + 1}
+                  </span>
+                  <span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">
+                    ${totalItems} Syarat
+                  </span>
+                </div>
+                <h4 class="font-bold text-disdik-navy text-sm group-hover:text-disdik-blue transition">${svc.shortTitle}</h4>
+                <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">${svc.summary}</p>
+              </div>
+              <div class="pt-4 mt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-disdik-blue">
+                <span>Cek Kelengkapan</span>
+                <span class="group-hover:translate-x-1 transition-transform">→</span>
+              </div>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================================
+    // RENDER TAB 2: PANDUAN LAYANAN & CEKLIS INTERAKTIF
+    // =========================================================================
+    function renderServicePills() {
+      const container = document.getElementById('service-selector-pills');
+      container.innerHTML = servicesData
+        .map((svc) => {
+          const isActive = svc.id === selectedServiceId;
+          return `
+            <button
+              type="button"
+              onclick="selectService('${svc.id}')"
+              class="px-3.5 py-2.5 rounded-xl text-xs font-semibold transition border ${
+                isActive
+                  ? 'bg-disdik-navy text-white border-disdik-navy shadow-sm'
+                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-blue-50 hover:text-disdik-blue hover:border-blue-200'
+              }"
+            >
+              ${svc.shortTitle}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function selectService(serviceId) {
+      selectedServiceId = serviceId;
+      renderServicePills();
+      renderSelectedService();
+    }
+
+    function renderSelectedService() {
+      const svc = servicesData.find((s) => s.id === selectedServiceId);
+      if (!svc) return;
+
+      if (!checklistState[svc.id]) {
+        checklistState[svc.id] = {};
+      }
+
+      const container = document.getElementById('service-detail-content');
+
+      const notesHTML = svc.notes && svc.notes.length > 0
+        ? `
+          <div class="rounded-2xl bg-amber-50/90 border border-amber-200 p-4 sm:p-5 space-y-2">
+            <div class="flex items-center gap-2 text-amber-900 font-bold text-xs uppercase tracking-wider">
+              <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+              Ketentuan Teknis &amp; Catatan Penting
+            </div>
+            <ul class="list-disc pl-5 space-y-1 text-xs text-amber-950 leading-relaxed">
+              ${svc.notes.map((n) => `<li>${n}</li>`).join('')}
+            </ul>
+          </div>
+        `
+        : '';
+
+      const sectionsHTML = svc.sections
+        .map((sec, sIdx) => {
+          const itemsHTML = sec.items
+            .map((itemText, iIdx) => {
+              const key = `${sIdx}-${iIdx}`;
+              const isChecked = !!checklistState[svc.id][key];
+              return `
+                <label class="flex items-start gap-3.5 p-3.5 rounded-xl border cursor-pointer transition select-none ${
+                  isChecked
+                    ? 'bg-emerald-50/70 border-emerald-200 text-slate-800'
+                    : 'bg-white border-slate-200 hover:border-blue-300 hover:bg-blue-50/30 text-slate-700'
+                }">
+                  <input
+                    type="checkbox"
+                    ${isChecked ? 'checked' : ''}
+                    onchange="toggleChecklistItem('${svc.id}', '${key}')"
+                    class="mt-0.5 w-4 h-4 rounded text-disdik-blue focus:ring-disdik-blue border-slate-300 cursor-pointer"
+                  />
+                  <span class="text-xs sm:text-sm leading-snug ${isChecked ? 'line-through text-slate-500' : 'font-medium'}">
+                    ${itemText}
+                  </span>
+                </label>
+              `;
+            })
+            .join('');
+
+          return `
+            <div class="space-y-2.5">
+              <h4 class="font-bold text-disdik-navy text-sm flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-disdik-gold"></span>
+                ${sec.groupTitle}
+              </h4>
+              <div class="space-y-2">
+                ${itemsHTML}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      container.innerHTML = `
+        <div class="p-5 rounded-2xl bg-blue-50/60 border border-blue-100 space-y-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-disdik-blue">${svc.category}</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-disdik-navy">${svc.title}</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${svc.summary}</p>
+        </div>
+        ${notesHTML}
+        <div class="space-y-5">
+          ${sectionsHTML}
+        </div>
+      `;
+
+      updateChecklistProgress();
+    }
+
+    function toggleChecklistItem(serviceId, key) {
+      if (!checklistState[serviceId]) {
+        checklistState[serviceId] = {};
+      }
+      checklistState[serviceId][key] = !checklistState[serviceId][key];
+      renderSelectedService();
+    }
+
+    function checkAllCurrentChecklist() {
+      const svc = servicesData.find((s) => s.id === selectedServiceId);
+      if (!svc) return;
+      checklistState[svc.id] = {};
+      svc.sections.forEach((sec, sIdx) => {
+        sec.items.forEach((_, iIdx) => {
+          checklistState[svc.id][`${sIdx}-${iIdx}`] = true;
+        });
+      });
+      renderSelectedService();
+      showToast('Seluruh dokumen persyaratan berhasil ditandai lengkap.');
+    }
+
+    function resetCurrentChecklist() {
+      checklistState[selectedServiceId] = {};
+      renderSelectedService();
+      showToast('Centang ceklis telah direset.');
+    }
+
+    function updateChecklistProgress() {
+      const svc = servicesData.find((s) => s.id === selectedServiceId);
+      if (!svc) return;
+
+      let total = 0;
+      let checked = 0;
+      svc.sections.forEach((sec, sIdx) => {
+        sec.items.forEach((_, iIdx) => {
+          total++;
+          if (checklistState[svc.id] && checklistState[svc.id][`${sIdx}-${iIdx}`]) {
+            checked++;
+          }
+        });
+      });
+
+      const pct = total === 0 ? 0 : Math.round((checked / total) * 100);
+      document.getElementById('checklist-percentage').textContent = `${pct}%`;
+      document.getElementById('checklist-progress-bar').style.width = `${pct}%`;
+      document.getElementById('checklist-counter-text').textContent = `${checked} dari ${total} dokumen persyaratan telah dicentang.`;
+
+      const badge = document.getElementById('checklist-badge');
+      const advice = document.getElementById('checklist-advice-box');
+
+      if (pct === 100) {
+        badge.textContent = 'Siap Diajukan (100%)';
+        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200';
+        advice.innerHTML = `<strong class="text-emerald-700">Berkas Anda Lengkap!</strong> Silakan susun berkas sesuai urutan dan serahkan kepada petugas pengelola (PIC) sekolah/kecamatan Anda pada jam pelayanan (07.30 – 16.00 WITA).`;
+      } else if (pct > 0) {
+        badge.textContent = 'Dalam Persiapan';
+        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-disdik-blue border border-blue-200';
+        advice.innerHTML = `Masih terdapat <strong>${total - checked} dokumen</strong> yang belum dicentang. Lengkapi dokumen tersisa agar proses verifikasi di loket berjalan lancar tanpa bolak-balik.`;
+      } else {
+        badge.textContent = 'Belum Lengkap';
+        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200';
+        advice.innerHTML = `Silakan centang setiap dokumen yang telah Anda siapkan pada daftar di samping untuk mengecek kesiapan berkas.`;
+      }
+    }
+
+    function copyChecklistSummary() {
+      const svc = servicesData.find((s) => s.id === selectedServiceId);
+      if (!svc) return;
+
+      let lines = [`CEKLIS PERSYARATAN: ${svc.title.toUpperCase()}`, `Dinas Pendidikan Kota Makassar`, `----------------------------------------`];
+      svc.sections.forEach((sec, sIdx) => {
+        lines.push(`\n${sec.groupTitle}:`);
+        sec.items.forEach((item, iIdx) => {
+          const isChecked = checklistState[svc.id] && checklistState[svc.id][`${sIdx}-${iIdx}`];
+          lines.push(`${isChecked ? '[✓]' : '[ ]'} ${item}`);
+        });
+      });
+
+      copyTextToClipboard(lines.join('\n'), 'Ringkasan ceklis berkas berhasil disalin!');
+    }
+
+    // =========================================================================
+    // RENDER TAB 3: DIREKTORI 20 STAF PENGELOLA (PIC)
+    // =========================================================================
+    function renderStaffGrid(list) {
+      const grid = document.getElementById('staff-grid');
+      const emptyState = document.getElementById('staff-empty-state');
+      const countEl = document.getElementById('staff-count');
+
+      countEl.textContent = list.length;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = list
+        .map((staff) => {
+          const initials = staff.name
+            .replace(/Hj\.|SE|M\.Si|S\.Pd|S\.Sos|S\.Kom|SM/g, '')
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map((w) => w[0])
+            .join('')
+            .toUpperCase();
+
+          return `
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-blue-300 hover:shadow-md transition p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-disdik-navy text-amber-300 font-extrabold text-sm flex items-center justify-center shrink-0">
+                      ${initials || 'ASN'}
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-disdik-navy text-sm sm:text-base leading-snug">${staff.name}</h4>
+                      <span class="inline-block text-[11px] font-semibold text-slate-500">
+                        Staf ${staff.jabatan} • Sub Bagian Umum &amp; Kepegawaian
+                      </span>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-disdik-blue border border-blue-100 shrink-0">
+                    #${String(staff.no).padStart(2, '0')}
+                  </span>
+                </div>
+
+                <!-- Tags Wilayah/Sekolah -->
+                <div class="flex flex-wrap gap-1.5">
+                  ${staff.tags
+                    .map(
+                      (tag) => `
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200/80">
+                      ${tag}
+                    </span>
+                  `
+                    )
+                    .join('')}
+                </div>
+
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  ${staff.tugas}
+                </p>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function filterStaff() {
+      const query = document.getElementById('staff-search-input').value.trim().toLowerCase();
+      const kecFilter = document.getElementById('kecamatan-filter').value.trim().toLowerCase();
+      const clearBtn = document.getElementById('clear-search-btn');
+
+      if (query.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+
+      const filtered = staffData.filter((staff) => {
+        const searchableText = `${staff.name} ${staff.kecamatan} ${staff.tags.join(' ')} ${staff.tugas}`.toLowerCase();
+        const matchesQuery = !query || searchableText.includes(query);
+        const matchesKec = !kecFilter || searchableText.includes(kecFilter);
+        return matchesQuery && matchesKec;
+      });
+
+      renderStaffGrid(filtered);
+    }
+
+    function quickSearchStaff(keyword) {
+      document.getElementById('kecamatan-filter').value = '';
+      document.getElementById('staff-search-input').value = keyword;
+      filterStaff();
+    }
+
+    function clearStaffSearch() {
+      document.getElementById('staff-search-input').value = '';
+      document.getElementById('kecamatan-filter').value = '';
+      filterStaff();
+    }
+
+    // =========================================================================
+    // RENDER TAB 4: FORMAT DOKUMEN & PANDUAN
+    // =========================================================================
+    function renderTemplateSelector() {
+      const container = document.getElementById('template-selector-buttons');
+      container.innerHTML = templatesData
+        .map((tpl) => {
+          const isActive = tpl.id === selectedTemplateId;
+          return `
+            <button
+              type="button"
+              onclick="selectTemplate('${tpl.id}')"
+              class="px-4 py-2.5 rounded-xl text-xs font-semibold border transition ${
+                isActive
+                  ? 'bg-disdik-navy text-white border-disdik-navy shadow-sm'
+                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-blue-50 hover:text-disdik-blue'
+              }"
+            >
+              ${tpl.label}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function selectTemplate(templateId) {
+      selectedTemplateId = templateId;
+      renderTemplateSelector();
+      renderSelectedTemplate();
+    }
+
+    function renderSelectedTemplate() {
+      const tpl = templatesData.find((t) => t.id === selectedTemplateId);
+      if (!tpl) return;
+      document.getElementById('template-preview-box').innerHTML = tpl.renderHTML();
+    }
+
+    function copyCurrentTemplate() {
+      const tpl = templatesData.find((t) => t.id === selectedTemplateId);
+      if (!tpl) return;
+      copyTextToClipboard(tpl.rawText, `Draf "${tpl.label}" berhasil disalin!`);
+    }
+
+    // =========================================================================
+    // UTILITIES: CLIPBOARD, TOAST, & SERVICE HOURS BADGE
+    // =========================================================================
+    function copyOfficeAddress() {
+      copyTextToClipboard(
+        'Dinas Pendidikan Kota Makassar - Jl. A.P. Pettarani No. 62 Kel. Tamamaung Kec. Panakkukang, Kota Makassar 90231, Sulawesi Selatan',
+        'Alamat resmi Dinas Pendidikan Kota Makassar berhasil disalin!'
+      );
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Gagal menyalin teks. Silakan salin secara manual.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    function updateServiceStatusBadge() {
+      const badge = document.getElementById('service-status-badge');
+      const now = new Date();
+      // Konversi perkiraan ke WITA (UTC+8)
+      const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+      const wita = new Date(utc + 3600000 * 8);
+      const day = wita.getDay(); // 0 = Minggu, 6 = Sabtu
+      const totalMinutes = wita.getHours() * 60 + wita.getMinutes();
+
+      const isWeekday = day >= 1 && day <= 5;
+      const isOpenHours = totalMinutes >= 7 * 60 + 30 && totalMinutes <= 16 * 60;
+
+      if (isWeekday && isOpenHours) {
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Loket Buka (07.30 – 16.00 WITA)`;
+      } else {
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> Portal Informasi 24 Jam (Loket: Sen–Jum)`;
+      }
+    }
+  </script>
+</body>
+</html>
